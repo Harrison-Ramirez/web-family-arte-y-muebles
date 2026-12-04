@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAMILY arte y muebles | Arte y Esculturas en Madera Maciza</title>
+  <meta
+    name="description"
+    content="18 años tallando tradición en Sutamarchán, Boyacá. Esculturas, animales en madera, sillas, butacas y marcos de espejo con envíos a toda Colombia."
+  />
+
+  <!-- Favicon oficial -->
+  <link rel="icon" type="image/svg+xml" href="Logo (FAMILY arte y muebles)(Borde blanco).svg" />
+  <link rel="shortcut icon" href="Logo (FAMILY arte y muebles)(Borde blanco).svg" />
+
+  <!-- Open Graph (Vista previa en WhatsApp, Facebook y redes) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="FAMILY arte y muebles" />
+  <meta property="og:url" content="https://familyarteymuebles.netlify.app/" />
+  <meta property="og:title" content="FAMILY arte y muebles | Arte y Esculturas en Madera Maciza" />
+  <meta
+    property="og:description"
+    content="18 años tallando tradición en Sutamarchán, Boyacá. Esculturas, animales en madera, sillas, butacas y marcos de espejo con envíos a toda Colombia."
+  />
+  <meta property="og:image" content="https://familyarteymuebles.netlify.app/img/puercoespin-escultura.jpg" />
+  <meta property="og:image:alt" content="Puercoespín tallado a mano en madera maciza — FAMILY arte y muebles" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FAMILY arte y muebles | Arte y Esculturas en Madera Maciza" />
+  <meta
+    name="twitter:description"
+    content="18 años tallando tradición en Sutamarchán, Boyacá. Esculturas, animales en madera, sillas, butacas y marcos de espejo con envíos a toda Colombia."
+  />
+  <meta name="twitter:image" content="https://familyarteymuebles.netlify.app/img/puercoespin-escultura.jpg" />
+
+  <!-- Google Fonts oficiales: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="inicio">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand" aria-label="FAMILY arte y muebles — Inicio">
+        <span class="brand__logo-frame">
+          <img
+            src="Logo (FAMILY arte y muebles)(Borde blanco).svg"
+            alt="Logo FAMILY arte y muebles"
+            class="brand__logo"
+          />
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">FAMILY</span>
+          <span class="brand__tagline">Arte y muebles</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="#catalogo" class="nav__link">Catálogo</a></li>
+          <li><a href="#taller" class="nav__link">Taller</a></li>
+          <li><a href="#envios-ubicacion" class="nav__link">Envíos y Ubicación</a></li>
+        </ul>
+        <a
+          href="#"
+          class="btn btn--whatsapp btn--sm nav__cta"
+          data-wa-general
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.13c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.98.3.15.51.23.58.35.08.13.08.73-.17 1.42z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Sutamarchán, Boyacá · Tradición desde 2008
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            Arte tallado en madera maciza con 18 años de historia.
+          </h1>
+          <p class="hero__subtitle">
+            Esculturas exclusivas, animales tallados a mano, sillas, butacas y marcos de espejo creados en nuestro taller en Sutamarchán, Boyacá.
+          </p>
+          <div class="hero__actions">
+            <a href="#catalogo" class="btn btn--primary btn--lg">
+              Explorar Catálogo
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="btn btn--secondary btn--lg"
+              data-wa-general
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.13c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.98.3.15.51.23.58.35.08.13.08.73-.17 1.42z"/>
+              </svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+
+          <dl class="hero__stats" aria-label="Indicadores del taller">
+            <div class="hero__stat">
+              <dt>Trayectoria</dt>
+              <dd>18 años</dd>
+            </div>
+            <div class="hero__stat">
+              <dt>Material</dt>
+              <dd>100% Madera maciza</dd>
+            </div>
+            <div class="hero__stat">
+              <dt>Cobertura</dt>
+              <dd>Envíos a toda Colombia</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="atelier-showcase">
+            <div class="atelier-showcase__frame">
+              <svg class="atelier-showcase__art" viewBox="0 0 460 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="heroWoodBg" x1="0" y1="0" x2="460" y2="560" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--hero-art-start)" />
+                    <stop offset="100%" stop-color="var(--hero-art-end)" />
+                  </linearGradient>
+                  <radialGradient id="heroHalo" cx="50%" cy="42%" r="48%">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="460" height="560" rx="20" fill="url(#heroWoodBg)" />
+                <rect width="460" height="560" rx="20" fill="url(#heroHalo)" />
+                <!-- Anillos orgánicos de veta de madera -->
+                <g stroke="var(--accent)" stroke-opacity="0.2" stroke-width="1.15">
+                  <path d="M-20 110 C110 80, 320 140, 480 95" />
+                  <path d="M-20 155 C120 125, 310 185, 480 145" />
+                  <path d="M-20 205 C135 170, 300 230, 480 190" />
+                  <path d="M-20 385 C140 355, 310 420, 480 375" />
+                  <path d="M-20 435 C120 405, 325 465, 480 425" />
+                  <path d="M-20 485 C110 455, 340 515, 480 475" />
+                </g>
+                <!-- Arco de galería -->
+                <path
+                  d="M72 486 V218 C72 130 143 60 230 60 C317 60 388 130 388 218 V486 Z"
+                  stroke="var(--accent)"
+                  stroke-opacity="0.55"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M88 470 V222 C88 144 152 80 230 80 C308 80 372 144 372 222 V470 Z"
+                  stroke="var(--hero-art-line)"
+                  stroke-opacity="0.28"
+                  stroke-width="1"
+                />
+                <!-- Escultura estilizada de liebre / talla orgánica sobre pedestal -->
+                <g transform="translate(115, 130)">
+                  <!-- Pedestal de madera -->
+                  <rect x="46" y="286" width="138" height="18" rx="4" fill="var(--accent)" fill-opacity="0.26" stroke="var(--hero-art-line)" stroke-opacity="0.55" stroke-width="1.4" />
+                  <rect x="30" y="304" width="170" height="22" rx="4" fill="var(--accent)" fill-opacity="0.14" stroke="var(--hero-art-line)" stroke-opacity="0.4" stroke-width="1.2" />
+                  <!-- Silueta de talla manual (liebre erguida) -->
+                  <path
+                    d="M112 286 C86 286 68 268 70 236 C72 204 88 182 96 164 C102 150 96 138 92 126 C87 110 92 92 106 86 C100 60 90 30 98 16 C104 6 116 20 120 46 C122 58 122 68 122 76 C128 60 138 30 150 26 C158 24 154 52 142 80 C150 86 156 96 154 108 C152 122 140 130 134 142 C148 164 166 194 164 234 C162 268 142 286 112 286 Z"
+                    fill="var(--accent)"
+                    fill-opacity="0.18"
+                    stroke="var(--hero-art-line)"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Trazos internos de gubia -->
+                  <path d="M110 104 C118 110 126 110 132 106" stroke="var(--hero-art-line)" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M108 156 C120 176 134 206 132 244 C131 260 122 272 110 278" stroke="var(--hero-art-line)" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M96 196 C102 220 96 248 86 266" stroke="var(--hero-art-line)" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="136" cy="98" r="2.6" fill="var(--hero-art-line)" />
+                </g>
+                <!-- Sello superior -->
+                <text x="230" y="114" text-anchor="middle" fill="var(--hero-art-line)" fill-opacity="0.72" font-size="10" letter-spacing="4" font-family="sans-serif">
+                  TALLA DE AUTOR · BOYACÁ
+                </text>
+              </svg>
+            </div>
+
+            <div class="atelier-showcase__badge">
+              <span class="atelier-showcase__badge-label">Pieza única de taller</span>
+              <strong class="atelier-showcase__badge-title">Madera maciza · Sin aglomerados</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROPUESTA DE VALOR / TALLER ================= -->
+    <section class="section section--tinted" id="taller" aria-labelledby="valor-title">
+      <div class="container">
+        <div class="section__header section__header--centered">
+          <p class="eyebrow">Oficio Artesanal</p>
+          <h2 class="section__title" id="valor-title">
+            Cada veta cuenta una historia, cada gubia deja huella
+          </h2>
+          <p class="section__desc">
+            Desde nuestro taller familiar en Sutamarchán transformamos madera maciza seleccionada en esculturas y mobiliario hechos para trascender generaciones.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <!-- Tarjeta 1 -->
+          <article class="pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 8c2.5-1.5 5-1.5 7 0s4.5 1.5 7 0M4 13c2.8-1.6 5.5-1.6 8 0s5.2 1.6 8 0M6 18c2-1.2 4-1.2 6 0s4 1.2 6 0" />
+              </svg>
+            </div>
+            <h3 class="pillar-card__title">100% Madera Maciza y Talla Manual</h3>
+            <p class="pillar-card__text">
+              Cada escultura, silla y marco es tallado a mano sobre madera maciza curada. Piezas auténticas y duraderas, completamente libres de aglomerados o MDF.
+            </p>
+          </article>
+
+          <!-- Tarjeta 2 -->
+          <article class="pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 15.4 6.8 18.2l1-5.9-4.3-4.1 5.9-.9L12 2z" />
+              </svg>
+            </div>
+            <h3 class="pillar-card__title">18 Años de Trayectoria</h3>
+            <p class="pillar-card__text">
+              Casi dos décadas de tradición artesanal en Boyacá perfeccionando técnicas de talla en relieve, ensambles firmes y acabados que resaltan la nobleza de la madera.
+            </p>
+          </article>
+
+          <!-- Tarjeta 3 -->
+          <article class="pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5zM3 7.5V16.5L12 21l9-4.5V7.5M12 12v9" />
+              </svg>
+            </div>
+            <h3 class="pillar-card__title">Envíos Nacionales Seguros</h3>
+            <p class="pillar-card__text">
+              Empacamos cuidadosamente cada pieza para despachos a toda Colombia por <strong>Servientrega</strong> e <strong>Inter Rapidísimo</strong> (flete asumido por el cliente), o entrega directa en nuestro taller.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATÁLOGO INTERACTIVO ================= -->
+    <section class="section" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="container">
+        <div class="catalog-head">
+          <div class="section__header">
+            <p class="eyebrow">Colección de Taller</p>
+            <h2 class="section__title" id="catalogo-title">Catálogo de Piezas</h2>
+            <p class="section__desc">
+              Explora nuestras esculturas, mobiliario y marcos tallados a mano. Si deseas medidas especiales o fotografías detalladas, cotiza directamente por WhatsApp.
+            </p>
+          </div>
+          <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        </div>
+
+        <!-- Filtros de categoría (generados dinámicamente desde app.js según productos disponibles) -->
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrar piezas por categoría"></div>
+
+        <!-- Cuadrícula de productos renderizada desde productos.js -->
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= NUESTRO TALLER Y UBICACIÓN ================= -->
+    <section class="section section--tinted" id="envios-ubicacion" aria-labelledby="ubicacion-title">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-info">
+            <p class="eyebrow">Visítanos o recibe en casa</p>
+            <h2 class="section__title" id="ubicacion-title">Nuestro Taller y Ubicación</h2>
+            <p class="section__desc">
+              Te invitamos a conocer de cerca nuestras tallas en Sutamarchán, Boyacá, o solicitar envío protegido hasta tu ciudad.
+            </p>
+
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
+                    <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="info-item__label">Dirección del Taller</h3>
+                  <p class="info-item__value">Cl. 2 #3-4, Sutamarchán, Boyacá</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
+                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 7v5l3.2 2" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="info-item__label">Horario de Atención</h3>
+                  <p class="info-item__value">Lunes a Domingo de 10:00 a. m. a 9:00 p. m.</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7v-6z" />
+                    <circle cx="7.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="17.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="info-item__label">Envíos y Entregas</h3>
+                  <p class="info-item__value">
+                    Despachos a toda Colombia vía Servientrega e Inter Rapidísimo (flete asumido por el cliente) o recogida directa en el taller.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Family+arte+y+muebles+Sutamarchan+Boyaca"
+                class="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
+                  <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                Ver en Google Maps
+              </a>
+              <a
+                href="#"
+                class="btn btn--secondary"
+                data-wa-general
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Coordinar visita o envío
+              </a>
+            </div>
+          </div>
+
+          <div class="location-map-card">
+            <div class="location-map-card__frame">
+              <iframe
+                title="Mapa de ubicación de FAMILY arte y muebles en Sutamarchán, Boyacá"
+                src="https://maps.google.com/maps?q=Family+arte+y+muebles+Sutamarchan+Boyaca&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="location-map-card__footer">
+              <div>
+                <strong>FAMILY arte y muebles</strong>
+                <span>Cl. 2 #3-4 · Sutamarchán, Boyacá</span>
+              </div>
+              <span class="status-pill">Abierto todos los días</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#inicio" class="brand brand--footer" aria-label="FAMILY arte y muebles — Volver arriba">
+            <span class="brand__logo-frame brand__logo-frame--footer">
+              <img
+                src="Logo (FAMILY arte y muebles)(Borde blanco).svg"
+                alt="Logo FAMILY arte y muebles"
+                class="brand__logo"
+              />
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">FAMILY</span>
+              <span class="brand__tagline">Arte y muebles</span>
+            </span>
+          </a>
+          <p class="footer__summary">
+            Taller artesanal dedicado desde hace 18 años a la talla manual en madera maciza: esculturas de fauna, mobiliario rústico y de autor, y marcos de espejo hechos en Sutamarchán, Boyacá.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Explorar</h3>
+          <ul class="footer__links">
+            <li><a href="#catalogo">Catálogo de Piezas</a></li>
+            <li><a href="#taller">Nuestro Oficio</a></li>
+            <li><a href="#envios-ubicacion">Envíos y Ubicación</a></li>
+            <li>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Family+arte+y+muebles+Sutamarchan+Boyaca"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Cómo llegar en Google Maps
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Contacto y Redes</h3>
+          <p class="footer__contact-line">Cl. 2 #3-4, Sutamarchán, Boyacá</p>
+          <p class="footer__contact-line">Lun – Dom · 10:00 a. m. – 9:00 p. m.</p>
+          <p class="footer__contact-line">
+            WhatsApp:
+            <a href="#" data-wa-general data-wa-display target="_blank" rel="noopener noreferrer">+57 320 254 2144</a>
+          </p>
+
+          <p class="footer__social-label">Encuéntranos como <strong>FAMILY Arte y muebles</strong>:</p>
+          <div class="social-list">
+            <a
+              href="https://www.instagram.com/family_arte_y_muebles?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+              class="social-link"
+              data-social="instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram oficial de FAMILY Arte y muebles"
+              title="Instagram · FAMILY Arte y muebles"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=61567164563923"
+              class="social-link"
+              data-social="facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook oficial de FAMILY Arte y muebles"
+              title="Facebook · FAMILY Arte y muebles"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <a
+              href="https://www.tiktok.com/@family.arte.y.mue?is_from_webapp=1&sender_device=pc"
+              class="social-link"
+              data-social="tiktok"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok oficial de FAMILY Arte y muebles"
+              title="TikTok · FAMILY Arte y muebles"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.2 3h-2.8v11.6a2.3 2.3 0 1 1-2.3-2.3c.2 0 .5 0 .7.1V9.5a5.2 5.2 0 1 0 4.4 5.1V8.6a7 7 0 0 0 4.1 1.3V7.1a4.3 4.3 0 0 1-2.7-1.3z" />
+              </svg>
+              <span>TikTok</span>
+            </a>
+
+            <a
+              href="https://youtube.com/@familyarteymuebles?si=LtQlJdLNC7Xo8LPV"
+              class="social-link"
+              data-social="youtube"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube oficial de FAMILY Arte y muebles"
+              title="YouTube · FAMILY Arte y muebles"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.1V8.9L15.3 12 10 15.1z" />
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="current-year"></span> FAMILY arte y muebles · Sutamarchán, Boyacá. Todos los derechos reservados.</p>
+        <p>Hecho a mano en madera maciza.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DE DETALLE DE PIEZA ================= -->
+  <div class="modal" id="product-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-modal-close aria-label="Cerrar detalle">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= BOTÓN FLOTANTE DE WHATSAPP (INFERIOR DERECHA) ================= -->
+  <a
+    href="#"
+    class="wa-float"
+    data-wa-general
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp al +57 320 254 2144"
+  >
+    <span class="wa-float__tooltip">¿Cotizamos tu pieza?</span>
+    <span class="wa-float__circle">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.13c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.98.3.15.51.23.58.35.08.13.08.73-.17 1.42z"/>
+      </svg>
+    </span>
+  </a>
+
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
