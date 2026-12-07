@@ -295,8 +295,39 @@
           <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
         </div>
 
-        <!-- Filtros de categoría (generados dinámicamente desde app.js según productos disponibles) -->
-        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrar piezas por categoría"></div>
+        <!-- Buscador en tiempo real y filtros de categoría -->
+        <div class="catalog-controls">
+          <div class="catalog-search" role="search">
+            <label for="catalog-search-input" class="sr-only">Buscar piezas en el catálogo</label>
+            <span class="catalog-search__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9" />
+                <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m20 20-3.8-3.8" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="catalog-search-input"
+              class="catalog-search__input"
+              placeholder="Buscar mueble, escultura, material o referencia..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              id="catalog-search-clear"
+              class="catalog-search__clear"
+              aria-label="Limpiar búsqueda"
+              title="Limpiar búsqueda"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+
+          <!-- Filtros de categoría (generados dinámicamente desde app.js según productos disponibles) -->
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrar piezas por categoría"></div>
+        </div>
 
         <!-- Cuadrícula de productos renderizada desde productos.js -->
         <div class="catalog-grid" id="catalog-grid"></div>

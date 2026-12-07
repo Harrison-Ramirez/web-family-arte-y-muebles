@@ -38,6 +38,7 @@ const REDES_SOCIALES = {
   const WA_NUMBER = String(WHATSAPP_NUMERO).replace(/\D/g, "");
 
   let categoriaActiva = "Todos";
+  let terminoBusqueda = "";
 
   // ---------------------------------------------------------------------------
   // 1. REDES SOCIALES OFICIALES
@@ -349,28 +350,104 @@ const REDES_SOCIALES = {
   `;
 
   // ---------------------------------------------------------------------------
-  // 4. RENDERIZADO Y FILTRO DEL CATÁLOGO
+  // 4. RENDERIZADO, BÚSQUEDA Y FILTRO DEL CATÁLOGO
   // ---------------------------------------------------------------------------
-  function renderCatalogo(categoria) {
+  function normalizarTexto(texto) {
+    return String(texto || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function coincideBusqueda(producto, tokens) {
+    if (!tokens.length) return true;
+    const textoBuscable = normalizarTexto(
+      [
+        producto.nombre,
+        producto.categoria,
+        producto.descripcion,
+        producto.referencia,
+        producto.madera,
+        producto.acabado,
+        producto.destacado,
+      ].join(" ")
+    );
+    return tokens.every((token) => textoBuscable.includes(token));
+  }
+
+  function actualizarBotonesFiltro() {
+    const filterBar = document.getElementById("filter-bar");
+    if (!filterBar) return;
+    filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+      const active = (btn.getAttribute("data-category") || "Todos") === categoriaActiva;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  function limpiarFiltrosCatalogo() {
+    categoriaActiva = "Todos";
+    terminoBusqueda = "";
+
+    const searchInput = document.getElementById("catalog-search-input");
+    const clearBtn = document.getElementById("catalog-search-clear");
+    if (searchInput) {
+      searchInput.value = "";
+    }
+    if (clearBtn) {
+      clearBtn.hidden = true;
+    }
+
+    actualizarBotonesFiltro();
+    renderCatalogo();
+  }
+
+  function renderCatalogo() {
     const grid = document.getElementById("catalog-grid");
     const countEl = document.getElementById("catalog-count");
     if (!grid) return;
 
     const lista = Array.isArray(PRODUCTOS) ? PRODUCTOS : [];
-    const filtrados =
-      categoria === "Todos"
-        ? lista
-        : lista.filter((item) => item.categoria === categoria);
+    const consultaNormalizada = normalizarTexto(terminoBusqueda);
+    const tokens = consultaNormalizada ? consultaNormalizada.split(/\s+/).filter(Boolean) : [];
+
+    const filtrados = lista.filter((item) => {
+      const pasaCategoria =
+        categoriaActiva === "Todos" || item.categoria === categoriaActiva;
+      if (!pasaCategoria) return false;
+      return coincideBusqueda(item, tokens);
+    });
 
     if (countEl) {
       const etiqueta = filtrados.length === 1 ? "pieza" : "piezas";
-      countEl.textContent = `Mostrando ${filtrados.length} ${etiqueta}`;
+      const hayFiltroActivo = categoriaActiva !== "Todos" || tokens.length > 0;
+      countEl.textContent = hayFiltroActivo
+        ? `Mostrando ${filtrados.length} de ${lista.length} ${lista.length === 1 ? "pieza" : "piezas"}`
+        : `Mostrando ${filtrados.length} ${etiqueta}`;
     }
 
     if (filtrados.length === 0) {
+      const detalleContexto =
+        tokens.length > 0
+          ? categoriaActiva !== "Todos"
+            ? `No hay coincidencias para "${escapeHtml(terminoBusqueda.trim())}" dentro de la categoría ${escapeHtml(categoriaActiva)}.`
+            : `Prueba con otra palabra clave o limpia los filtros para explorar todo el catálogo artesanal.`
+          : "Aún no hay piezas registradas en esta categoría. Escríbenos por WhatsApp para encargos a medida.";
+
       grid.innerHTML = `
-        <div class="catalog-empty">
-          <p>Aún no hay piezas registradas en esta categoría. Escríbenos por WhatsApp para encargos a medida.</p>
+        <div class="catalog-empty" role="status">
+          <span class="catalog-empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m20 20-3.8-3.8" />
+            </svg>
+          </span>
+          <h3 class="catalog-empty__title">No encontramos piezas con ese término</h3>
+          <p class="catalog-empty__text">${detalleContexto}</p>
+          <button type="button" class="btn btn--secondary catalog-empty__btn" data-clear-filters>
+            Limpiar filtros y ver todo
+          </button>
         </div>
       `;
       return;
@@ -481,16 +558,53 @@ const REDES_SOCIALES = {
       btn.addEventListener("click", () => {
         const categoria = btn.getAttribute("data-category") || "Todos";
         categoriaActiva = categoria;
-
-        filterButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-
-        renderCatalogo(categoriaActiva);
+        actualizarBotonesFiltro();
+        renderCatalogo();
       });
     });
+  }
+
+  function initBuscador() {
+    const searchInput = document.getElementById("catalog-search-input");
+    const clearBtn = document.getElementById("catalog-search-clear");
+    const grid = document.getElementById("catalog-grid");
+
+    if (searchInput) {
+      const syncSearch = () => {
+        terminoBusqueda = searchInput.value;
+        if (clearBtn) {
+          clearBtn.hidden = terminoBusqueda.length === 0;
+        }
+        renderCatalogo();
+      };
+
+      searchInput.addEventListener("input", syncSearch);
+
+      searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && searchInput.value !== "") {
+          event.preventDefault();
+          searchInput.value = "";
+          syncSearch();
+        }
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          syncSearch();
+          searchInput.focus();
+        });
+      }
+    }
+
+    if (grid) {
+      grid.addEventListener("click", (event) => {
+        const clearFiltersTrigger = event.target.closest("[data-clear-filters]");
+        if (clearFiltersTrigger) {
+          limpiarFiltrosCatalogo();
+        }
+      });
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -811,8 +925,9 @@ const REDES_SOCIALES = {
 
     initRedesSociales();
     initWhatsAppGeneralLinks();
-    renderCatalogo(categoriaActiva);
     initFiltros();
+    initBuscador();
+    renderCatalogo();
     initModal();
     initMobileNav();
   });
