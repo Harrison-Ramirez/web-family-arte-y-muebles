@@ -1,6 +1,6 @@
 # Instrucciones de Actualización del Catálogo — FAMILY arte y muebles
 
-Este documento define el flujo estándar de trabajo para incorporar nuevas piezas al sitio web oficial de **FAMILY arte y muebles** en futuras sesiones.
+Este documento define la regla permanente y el flujo automático (`/actualizar-catalogo`) para optimizar fotografías y actualizar el catálogo de **FAMILY arte y muebles**.
 
 - **Sitio en producción (Netlify):** https://familyarteymuebles.netlify.app/
 - **Repositorio de GitHub:** https://github.com/Harrison-Ramirez/web-family-arte-y-muebles
@@ -8,32 +8,71 @@ Este documento define el flujo estándar de trabajo para incorporar nuevas pieza
 
 ---
 
-## Reglas de Trabajo Obligatorias
+## Estructura de Carpetas de Imágenes
 
-### 1. Detección automática de fotografías nuevas en `img/`
-- Cada vez que se guarden nuevas fotos dentro de la carpeta `img/` y se solicite actualizar el catálogo, se debe comparar el listado real de archivos en `img/` contra las rutas ya registradas en `productos.js`.
-- Detectar automáticamente todas las imágenes nuevas que aún no existan en el arreglo `PRODUCTOS` (respetando exactamente mayúsculas y minúsculas para compatibilidad con servidores Linux de Netlify).
+Cada producto tiene su propia subcarpeta dentro de `img/` con nombre en minúsculas y sin espacios (slug), y sus fotografías optimizadas en formato `.webp`:
 
-### 2. Análisis visual y redacción artesanal consistente
-- Inspeccionar visualmente cada nueva fotografía antes de escribir su ficha en `productos.js`.
-- Redactar automáticamente, manteniendo el mismo tono artesanal, cálido y profesional de las piezas actuales:
-  - **`nombre`**: claro, atractivo y descriptivo de la obra.
-  - **`referencia`**: código correlativo según categoría (ej. `FAM-ESC-XX`, `FAM-CAM-XX`, `FAM-SIL-XX`, `FAM-MAR-XX`, etc.).
-  - **`categoria`**: reutilizar las categorías existentes (`"Esculturas y Animales"`, `"Camas y Mobiliario"`, `"Sillas y Butacas"`, `"Marcos de Espejo"`) o crear una nueva si la pieza lo amerita. Los botones de filtro en la web se generan dinámicamente en `app.js` a partir de las categorías que tengan al menos 1 producto.
-  - **`madera`**, **`dimensiones`**, **`acabado`**, **`destacado`** y **`descripcion`**: destacando la talla manual, la madera maciza, el acabado real observado en la foto y la posibilidad de fabricación a medida o bajo pedido cuando aplique.
-  - **Encuadre de imagen**:
-    - Si la foto es horizontal (`4:3` o `16:9`) o el sujeto entra completo en `4:3`, usar `encuadre` (ej. `"center 50%"`).
-    - Si la foto es vertical y la pieza ocupa gran parte de la altura (como esculturas altas o camarotes), usar `ajuste: "contain"` para mostrar la obra completa sin recortes tanto en la tarjeta como en el modal.
+```text
+img/
+├── cama-tallada-girasol/
+│   └── 1.webp
+├── camarote/
+│   ├── 1.webp
+│   └── 2.webp
+├── escultura-torso-dama/
+│   └── 1.webp
+├── pinguino-ojos-corazon/
+│   └── 1.webp
+├── puercoespin-escultura/
+│   └── 1.webp
+└── tortuga-escultura/
+    └── 1.webp
+```
 
-### 3. Regla de precios
-- Dejar siempre el campo `precio` vacío (`""`) para que la web muestre automáticamente **"Consultar precio y disponibilidad"**, a menos que el dueño indique explícitamente un valor específico para esa pieza.
+> **Importante:** No mover, renombrar ni optimizar logos o íconos generales (como `Logo (FAMILY arte y muebles)(Borde blanco).svg`). El script `optimizar_imagenes.py` solo procesa subcarpetas de productos dentro de `img/`.
 
-### 4. Validación y despliegue automático a producción
-- Verificar la sintaxis de `productos.js` (`node --check productos.js`) y confirmar que todas las rutas en `img/` existan exactamente con el mismo nombre en disco.
-- Al terminar de actualizar `productos.js`, ejecutar automáticamente:
-  1. `git add` (incluyendo las nuevas fotografías en `img/` y `productos.js`)
-  2. `git commit` con un mensaje claro indicando las piezas agregadas
-  3. `git push origin main` para que Netlify despliegue los cambios en vivo en https://familyarteymuebles.netlify.app/
+---
+
+## Regla Permanente: Workflow `/actualizar-catalogo`
+
+Cada vez que el usuario pida **revisar `img/`**, **actualizar lo nuevo** o ejecute **`/actualizar-catalogo`**, se debe seguir este flujo automáticamente:
+
+### 1. Optimización automática de fotografías (`optimizar_imagenes.py`)
+- Ejecutar en la raíz del proyecto:
+  ```bash
+  python optimizar_imagenes.py
+  ```
+- El script recorre todas las subcarpetas de productos dentro de `img/`, convierte cualquier `.jpg`, `.jpeg` o `.png` a `.webp` (máximo 1200 px de ancho, calidad 82, corrigiendo orientación EXIF) y elimina los originales pesados.
+
+### 2. Actualización de productos existentes (galería multi-imagen)
+- Comparar las imágenes `.webp` existentes en cada subcarpeta de `img/` contra el arreglo `imagenes` del producto correspondiente en `productos.js`.
+- Si se agregaron nuevas fotos a una subcarpeta existente, incorporar todas las rutas nuevas al arreglo `imagenes: ["img/carpeta/1.webp", "img/carpeta/2.webp", ...]` en orden natural (respetando exactamente mayúsculas y minúsculas para compatibilidad con servidores Linux de Netlify).
+- Al tener más de una foto, el catálogo mostrará automáticamente el contador discreto en la tarjeta (`1/N`) y activará flechas (`‹` / `›`), miniaturas clicables y swipe táctil en el modal de detalle.
+
+### 3. Alta automática de subcarpetas nuevas (inspección visual)
+- Si aparece una subcarpeta nueva en `img/` que aún no existe en `productos.js`:
+  1. **Inspeccionar visualmente** las imágenes `.webp` de la subcarpeta antes de redactar la ficha.
+  2. Asignar automáticamente (manteniendo el tono artesanal, cálido y profesional de la marca):
+     - **`nombre`**: nombre comercial claro y atractivo basado en la pieza observada.
+     - **`referencia`**: código correlativo según categoría (`FAM-ESC-XX`, `FAM-CAM-XX`, `FAM-SIL-XX`, `FAM-MAR-XX`, etc.).
+     - **`categoria`**: categoría coherente reutilizando las existentes (`"Esculturas y Animales"`, `"Camas y Mobiliario"`, `"Sillas y Butacas"`, `"Marcos de Espejo"`) o creando una nueva si la pieza lo amerita (los filtros en la web se generan automáticamente), salvo que el usuario indique una categoría específica.
+     - **`descripcion`**: descripción breve y cuidada destacando la talla manual, la madera maciza y los detalles reales observados en las fotos.
+     - **`madera`**, **`dimensiones`**, **`acabado`** y **`destacado`**: coherentes con lo visible en la obra.
+     - **`imagenes`**: arreglo con todas las rutas `.webp` de la subcarpeta.
+     - **Encuadre**: usar `encuadre` (ej. `"center 50%"`) para fotos horizontales/cuadradas o `ajuste: "contain"` si la foto es vertical alta y conviene mostrar la obra completa sin recortes.
+     - **`precio: null`**: por defecto siempre `null` (salvo que el usuario indique otro precio). Cuando `precio` es `null` o `0`, la web muestra la etiqueta limpia **"Consultar precio"** y cambia el botón de WhatsApp a **"Cotizar por WhatsApp"** con el mensaje `"Hola, me interesa cotizar: [Nombre del producto]"`.
+
+### 4. Validación técnica y publicación
+- Verificar sintaxis de JavaScript:
+  ```bash
+  node --check productos.js
+  node --check app.js
+  ```
+- Confirmar que todas las rutas listadas en `imagenes` dentro de `productos.js` existan exactamente en disco y sin imágenes rotas.
+- Si el usuario solicita publicar a producción:
+  1. `git add` (incluyendo las nuevas carpetas/imágenes en `img/` y `productos.js`)
+  2. `git commit` describiendo las piezas o fotos agregadas
+  3. `git push origin main` para desplegar automáticamente en Netlify.
 
 ---
 
@@ -43,16 +82,19 @@ Este documento define el flujo estándar de trabajo para incorporar nuevas pieza
   {
     id: 7,
     referencia: "FAM-ESC-05",
-    nombre: "Nombre de la Obra en Madera",
+    nombre: "Nombre Comercial de la Obra",
     categoria: "Esculturas y Animales",
     madera: "Madera maciza seleccionada",
     dimensiones: "Consultar medidas por WhatsApp",
     acabado: "Acabado artesanal observado",
-    precio: "", // Vacío = muestra "Consultar precio y disponibilidad"
+    precio: null, // null o 0 = muestra "Consultar precio" y botón "Cotizar por WhatsApp"
     destacado: "Talla 100% manual",
     descripcion:
-      "Descripción artesanal destacando los detalles tallados a mano, la veta natural y la calidad en madera maciza.",
-    imagen: "img/nombre-archivo.jpg",
+      "Descripción breve destacando la talla manual, la veta natural y los detalles observados en la pieza.",
+    imagenes: [
+      "img/nombre-carpeta/1.webp",
+      "img/nombre-carpeta/2.webp",
+    ],
     encuadre: "center 50%", // O reemplaza por `ajuste: "contain"` si la foto es vertical alta
     placeholderTipo: "puercoespin",
   },
