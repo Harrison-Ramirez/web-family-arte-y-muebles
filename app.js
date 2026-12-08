@@ -352,6 +352,12 @@ const REDES_SOCIALES = {
   // ---------------------------------------------------------------------------
   // 4. RENDERIZADO, BÚSQUEDA Y FILTRO DEL CATÁLOGO
   // ---------------------------------------------------------------------------
+  function getProductosActivos() {
+    return Array.isArray(PRODUCTOS)
+      ? PRODUCTOS.filter((item) => item && item.activo !== false)
+      : [];
+  }
+
   function normalizarTexto(texto) {
     return String(texto || "")
       .normalize("NFD")
@@ -408,7 +414,7 @@ const REDES_SOCIALES = {
     const countEl = document.getElementById("catalog-count");
     if (!grid) return;
 
-    const lista = Array.isArray(PRODUCTOS) ? PRODUCTOS : [];
+    const lista = getProductosActivos();
     const consultaNormalizada = normalizarTexto(terminoBusqueda);
     const tokens = consultaNormalizada ? consultaNormalizada.split(/\s+/).filter(Boolean) : [];
 
@@ -524,7 +530,7 @@ const REDES_SOCIALES = {
     const filterBar = document.getElementById("filter-bar");
     if (!filterBar) return;
 
-    const lista = Array.isArray(PRODUCTOS) ? PRODUCTOS : [];
+    const lista = getProductosActivos();
     const categoriasDisponibles = [];
 
     lista.forEach((item) => {
@@ -717,7 +723,7 @@ const REDES_SOCIALES = {
     }
 
     function openModal(productId) {
-      const producto = (PRODUCTOS || []).find(
+      const producto = getProductosActivos().find(
         (item) => String(item.id) === String(productId)
       );
       if (!producto) return;

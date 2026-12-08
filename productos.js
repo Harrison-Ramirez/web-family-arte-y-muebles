@@ -37,10 +37,10 @@ const PRODUCTOS = [
     madera: "Madera maciza seleccionada",
     dimensiones: "Consultar medidas por WhatsApp",
     acabado: "Madera natural tallada a mano",
-    precio: null, // null o 0 = muestra "Consultar precio"
+    precio: null,
+    activo: true,
     destacado: "Talla 100% manual",
-    descripcion:
-      "Escultura expresiva creada a mano en nuestro taller de Sutamarchán. Destaca por sus decenas de púas talladas e insertadas una a una, los trazos finos de gubia en rostro y patas y el acabado cálido en madera maciza.",
+    descripcion: "Escultura expresiva creada a mano en nuestro taller de Sutamarchán. Destaca por sus decenas de púas talladas e insertadas una a una, los trazos finos de gubia en rostro y patas y el acabado cálido en madera maciza.",
     imagenes: ["img/puercoespin-escultura/1.webp"],
     encuadre: "center 44%",
     placeholderTipo: "puercoespin",
@@ -54,9 +54,9 @@ const PRODUCTOS = [
     dimensiones: "Consultar medidas por WhatsApp",
     acabado: "Talla artesanal en relieve",
     precio: null,
+    activo: true,
     destacado: "Pieza de taller",
-    descripcion:
-      "Escultura de tortuga labrada a gubia sobre madera maciza, con relieves detallados en cada placa del caparazón y escamas en las patas que realzan la veta natural y orgánica de cada tronco.",
+    descripcion: "Escultura de tortuga labrada a gubia sobre madera maciza, con relieves detallados en cada placa del caparazón y escamas en las patas que realzan la veta natural y orgánica de cada tronco.",
     imagenes: ["img/tortuga-escultura/1.webp"],
     encuadre: "center 52%",
     placeholderTipo: "tortuga",
@@ -70,9 +70,9 @@ const PRODUCTOS = [
     dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
     acabado: "Nogal oscuro envejecido a mano",
     precio: null,
+    activo: true,
     destacado: "Bajo pedido a medida",
-    descripcion:
-      "Cabecero y estructura en madera maciza con talla artística en relieve de girasol y follaje simétrico. Trabajo 100 % manual pensado para durar generaciones, fabricado bajo pedido en medida sencilla, doble, queen o king.",
+    descripcion: "Cabecero y estructura en madera maciza con talla artística en relieve de girasol y follaje simétrico. Trabajo 100 % manual pensado para durar generaciones, fabricado bajo pedido en medida sencilla, doble, queen o king.",
     imagenes: ["img/cama-tallada-girasol/1.webp"],
     encuadre: "center 50%",
     placeholderTipo: "cama",
@@ -86,9 +86,9 @@ const PRODUCTOS = [
     dimensiones: "Consultar medidas por WhatsApp",
     acabado: "Pulido fino con pátina contrastada",
     precio: null,
+    activo: true,
     destacado: "Obra de autor",
-    descripcion:
-      "Obra escultórica de autor tallada en madera maciza, con líneas orgánicas, relieve sutil y pulido fino que resalta la veta natural. Una pieza con presencia de galería pensada para salas, estudios o recibidores.",
+    descripcion: "Obra escultórica de autor tallada en madera maciza, con líneas orgánicas, relieve sutil y pulido fino que resalta la veta natural. Una pieza con presencia de galería pensada para salas, estudios o recibidores.",
     imagenes: ["img/escultura-torso-dama/1.webp"],
     ajuste: "contain",
     placeholderTipo: "torso",
@@ -102,9 +102,9 @@ const PRODUCTOS = [
     dimensiones: "Consultar medidas por WhatsApp",
     acabado: "Veta natural y contraste artesanal",
     precio: null,
+    activo: true,
     destacado: "Ideal para regalo",
-    descripcion:
-      "Figura decorativa tallada a mano con expresión tierna y detalle de ojos en forma de corazón. Pieza única en madera natural, ideal para un regalo especial o para aportar calidez a cualquier espacio del hogar.",
+    descripcion: "Figura decorativa tallada a mano con expresión tierna y detalle de ojos en forma de corazón. Pieza única en madera natural, ideal para un regalo especial o para aportar calidez a cualquier espacio del hogar.",
     imagenes: ["img/pinguino-ojos-corazon/1.webp"],
     encuadre: "center 74%",
     placeholderTipo: "pinguino",
@@ -118,9 +118,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (sencillo, semidoble o combinado)",
     acabado: "Laca satinada en tono cedro cálido",
     precio: null,
+    activo: true,
     destacado: "Fabricación a medida",
-    descripcion:
-      "Camarote de estructura sólida y altamente resistente construido 100 % en madera maciza, con postes firmes, tendido en madera natural y acabados finos hechos a mano. Ideal para habitaciones familiares o cabañas, fabricado bajo pedido a la medida que necesites.",
+    descripcion: "Camarote de estructura sólida y altamente resistente construido 100 % en madera maciza, con postes firmes, tendido en madera natural y acabados finos hechos a mano. Ideal para habitaciones familiares o cabañas, fabricado bajo pedido a la medida que necesites.",
     imagenes: ["img/camarote/1.webp"],
     ajuste: "contain",
     placeholderTipo: "cama",
@@ -134,9 +134,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Laca satinada natural tono miel",
     precio: null,
+    activo: true,
     destacado: "Mobiliario artesanal",
-    descripcion:
-      "Armario vertical fabricado 100 % en madera maciza con dos puertas en persiana que favorecen la ventilación natural, laterales entablerados con molduras, cornisa superior y herrajes clásicos en metal envejecido. Ideal para alcobas, cabañas o espacios de lencería.",
+    descripcion: "Armario vertical fabricado 100 % en madera maciza con dos puertas en persiana que favorecen la ventilación natural, laterales entablerados con molduras, cornisa superior y herrajes clásicos en metal envejecido. Ideal para alcobas, cabañas o espacios de lencería.",
     imagenes: [
       "img/armario-de-dos-puertas-en-persiana/Armario-de-dos-puertas-en-persiana1.webp",
       "img/armario-de-dos-puertas-en-persiana/Armario-de-dos-puertas-en-persiana2.webp",
@@ -154,12 +154,10 @@ const PRODUCTOS = [
     dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
     acabado: "Nogal oscuro con talla policromada a mano",
     precio: null,
+    activo: true,
     destacado: "Talla policromada",
-    descripcion:
-      "Cama colonial en madera maciza de tono nogal profundo con cabecero curvo y talla calada de girasol y volutas florales pintadas a mano en tonos ocre, terracota y verde. Postes firmes con remates clásicos y piecero a juego.",
-    imagenes: [
-      "img/cama-colonial-girasol-policromado/Cama Colonial Girasol Policromado.webp",
-    ],
+    descripcion: "Cama colonial en madera maciza de tono nogal profundo con cabecero curvo y talla calada de girasol y volutas florales pintadas a mano en tonos ocre, terracota y verde. Postes firmes con remates clásicos y piecero a juego.",
+    imagenes: ["img/cama-colonial-girasol-policromado/Cama Colonial Girasol Policromado.webp"],
     encuadre: "center 50%",
     placeholderTipo: "cama",
   },
@@ -172,12 +170,10 @@ const PRODUCTOS = [
     dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
     acabado: "Laca satinada tono cedro cálido",
     precio: null,
+    activo: true,
     destacado: "Relieve tallado a mano",
-    descripcion:
-      "Cabecero curvo con moldura en arco y talla central en alto relieve de acantos clásicos sobre madera maciza. Combina la calidez del acabado cedro satinado con postes robustos y piecero entablerado.",
-    imagenes: [
-      "img/cama-colonial-relieve-clasico/Cama Colonial Relieve Clasico.webp",
-    ],
+    descripcion: "Cabecero curvo con moldura en arco y talla central en alto relieve de acantos clásicos sobre madera maciza. Combina la calidez del acabado cedro satinado con postes robustos y piecero entablerado.",
+    imagenes: ["img/cama-colonial-relieve-clasico/Cama Colonial Relieve Clasico.webp"],
     encuadre: "center 50%",
     placeholderTipo: "cama",
   },
@@ -186,13 +182,13 @@ const PRODUCTOS = [
     referencia: "FAM-CAM-05",
     nombre: "Cama Colonial Sobria en Nogal",
     categoria: "Camas y Alcobas",
-    madera: "Madera maciza de veta natural",
-    dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
+    madera: "Madera Cedro de veta natural",
+    dimensiones: "Cama Doble, o cotízala a tu medida",
     acabado: "Nogal envejecido satinado",
-    precio: null,
+    precio: 1400000,
+    activo: true,
     destacado: "Diseño atemporal",
-    descripcion:
-      "Cama de líneas coloniales limpias y elegantes, con copete curvo moldurado y tableros biselados en cabecero y piecero que dejan protagonismo a la veta continua de la madera maciza en tono nogal.",
+    descripcion: "Cama de líneas coloniales limpias y elegantes, con copete curvo moldurado y tableros biselados en cabecero y piecero que dejan protagonismo a la veta continua de la madera maciza en tono nogal.",
     imagenes: [
       "img/cama-colonial-sobria-nogal/Cama Colonial Sobria Nogal 1.webp",
       "img/cama-colonial-sobria-nogal/Cama Colonial Sobria Nogal 2.webp",
@@ -209,9 +205,9 @@ const PRODUCTOS = [
     dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
     acabado: "Caoba nogal con pátina sombreada",
     precio: null,
+    activo: true,
     destacado: "Talla de colección",
-    descripcion:
-      "Obra maestra de talla manual con cresta escultórica de cisnes enfrentados y plumaje en relieve, flanqueada por balaustres torneados, medallón floral calado y columnas torneadas en las cuatro esquinas.",
+    descripcion: "Obra maestra de talla manual con cresta escultórica de cisnes enfrentados y plumaje en relieve, flanqueada por balaustres torneados, medallón floral calado y columnas torneadas en las cuatro esquinas.",
     imagenes: ["img/cama-imperial-cisnes/Cama Imperial Cisnes.webp"],
     encuadre: "center 50%",
     placeholderTipo: "cama",
@@ -225,9 +221,9 @@ const PRODUCTOS = [
     dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
     acabado: "Laca natural satinada tono miel",
     precio: null,
+    activo: true,
     destacado: "Estilo contemporáneo",
-    descripcion:
-      "Cama de estética contemporánea y líneas rectas con cabecero liso en tablones macizos, patas cuadradas con refuerzo central y tendido completo en madera maciza. Perfecta para alcobas serenas y luminosas.",
+    descripcion: "Cama de estética contemporánea y líneas rectas con cabecero liso en tablones macizos, patas cuadradas con refuerzo central y tendido completo en madera maciza. Perfecta para alcobas serenas y luminosas.",
     imagenes: [
       "img/cama-minimalista-natural/Cama Minimalista Natural 1.webp",
       "img/cama-minimalista-natural/Cama Minimalista Natural 2.webp",
@@ -240,13 +236,13 @@ const PRODUCTOS = [
     referencia: "FAM-CAM-08",
     nombre: "Cama Recta Girasol Artesanal",
     categoria: "Camas y Alcobas",
-    madera: "Madera maciza seleccionada",
-    dimensiones: "Bajo pedido: Sencilla, Doble, Queen o King",
+    madera: "Madera Cedro seleccionada",
+    dimensiones: "Semi Doble, o cotízala a tu medida",
     acabado: "Cedro cálido con pátina artesanal en la talla",
-    precio: null,
+    precio: 1500000,
+    activo: true,
     destacado: "Talla calada a mano",
-    descripcion:
-      "Cama de estructura recta y postes cuadrados con un friso central tallado y calado a mano con motivo de girasol y volutas sombreadas en tonos ocre y vino tinto. Solidez artesanal con aire cálido y acogedor.",
+    descripcion: "Cama de estructura recta y postes cuadrados con un friso central tallado y calado a mano con motivo de girasol y volutas sombreadas en tonos ocre y vino tinto. Solidez artesanal con aire cálido y acogedor.",
     imagenes: [
       "img/cama-recta-girasol-artesanal/Cama Recta Girasol Artesanal 1.webp",
       "img/cama-recta-girasol-artesanal/Cama Recta Girasol Artesanal 2.webp",
@@ -263,9 +259,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (cama superior, inferior y auxiliar)",
     acabado: "Nogal satinado de veta natural",
     precio: null,
+    activo: true,
     destacado: "3 puestos + auxiliar",
-    descripcion:
-      "Camarote modular de diseño piramidal en madera maciza con escalera lateral inclinada, baranda superior de seguridad y cama auxiliar rodante inferior. Maximiza el espacio en habitaciones familiares o cabañas.",
+    descripcion: "Camarote modular de diseño piramidal en madera maciza con escalera lateral inclinada, baranda superior de seguridad y cama auxiliar rodante inferior. Maximiza el espacio en habitaciones familiares o cabañas.",
     imagenes: [
       "img/camarote-modular-3-puestos/Camarote Modular 3 Puestos 1.webp",
       "img/camarote-modular-3-puestos/Camarote Modular 3 Puestos 2.webp",
@@ -282,9 +278,9 @@ const PRODUCTOS = [
     dimensiones: "Cama a medida (Sencilla, Doble, Queen o King) + 2 mesas de noche",
     acabado: "Laca satinada tono cedro caoba",
     precio: null,
+    activo: true,
     destacado: "Conjunto completo",
-    descripcion:
-      "Juego de alcoba compuesto por cama colonial con cabecero de talla floral calada en relieve y dos mesas de noche de dos gavetas con medallones tallados a juego y tiradores en hierro forjado.",
+    descripcion: "Juego de alcoba compuesto por cama colonial con cabecero de talla floral calada en relieve y dos mesas de noche de dos gavetas con medallones tallados a juego y tiradores en hierro forjado.",
     imagenes: [
       "img/juego-de-alcoba-talla-floral/Juego de Alcoba Talla Floral 1.webp",
       "img/juego-de-alcoba-talla-floral/Juego de Alcoba Talla Floral 2.webp",
@@ -302,12 +298,10 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Pátina artesanal verde bosque envejecido",
     precio: null,
+    activo: true,
     destacado: "Acabado patinado",
-    descripcion:
-      "Amplio aparador colonial de cuatro puertas entableradas y cuatro cajones laterales en madera maciza con acabado patinado en verde bosque que deja translucir la veta natural, realzado con herrajes en hierro forjado negro.",
-    imagenes: [
-      "img/aparador-colonial-verde-bosque/Aparador Colonial Verde Bosque.webp",
-    ],
+    descripcion: "Amplio aparador colonial de cuatro puertas entableradas y cuatro cajones laterales en madera maciza con acabado patinado en verde bosque que deja translucir la veta natural, realzado con herrajes en hierro forjado negro.",
+    imagenes: ["img/aparador-colonial-verde-bosque/Aparador Colonial Verde Bosque.webp"],
     encuadre: "center 50%",
     placeholderTipo: "marco",
   },
@@ -320,9 +314,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Verde oliva envejecido con cubierta en tono oscuro",
     precio: null,
+    activo: true,
     destacado: "Formato compacto",
-    descripcion:
-      "Mueble auxiliar colonial de formato compacto con tres puertas entableradas, un cajón superior, entrepaños interiores y herrajes en forja artesanal. Ideal para comedores, recibidores o alacenas con carácter rústico.",
+    descripcion: "Mueble auxiliar colonial de formato compacto con tres puertas entableradas, un cajón superior, entrepaños interiores y herrajes en forja artesanal. Ideal para comedores, recibidores o alacenas con carácter rústico.",
     imagenes: [
       "img/aparador-colonial-verde-compacto/Aparador Colonial Verde Compacto 1.webp",
       "img/aparador-colonial-verde-compacto/Aparador Colonial Verde Compacto 2.webp",
@@ -339,9 +333,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Laca satinada cedro natural con herrajes en forja",
     precio: null,
+    activo: true,
     destacado: "Gran capacidad",
-    descripcion:
-      "Clóset colonial de gran capacidad en madera maciza con dos cuerpos laterales de puerta completa con colgador y entrepaños, compartimiento superior central, cinco gavetas amplias y bisagras en hierro forjado negro.",
+    descripcion: "Clóset colonial de gran capacidad en madera maciza con dos cuerpos laterales de puerta completa con colgador y entrepaños, compartimiento superior central, cinco gavetas amplias y bisagras en hierro forjado negro.",
     imagenes: [
       "img/closet-colonial-3-puertas-y-5-gavetas/Closet Colonial 3 Puertas y 5 Gavetas 1.webp",
       "img/closet-colonial-3-puertas-y-5-gavetas/Closet Colonial 3 Puertas y 5 Gavetas 2.webp",
@@ -359,9 +353,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Laca satinada tono cedro rojizo",
     precio: null,
+    activo: true,
     destacado: "Herrajes en forja",
-    descripcion:
-      "Cómoda vertical de inspiración colonial en madera maciza con dos cajones superiores amplios y dos puertas inferiores con bisagras y tiradores de hierro forjado. Aporta orden y calidez en alcobas, estudios o pasillos.",
+    descripcion: "Cómoda vertical de inspiración colonial en madera maciza con dos cajones superiores amplios y dos puertas inferiores con bisagras y tiradores de hierro forjado. Aporta orden y calidez en alcobas, estudios o pasillos.",
     imagenes: ["img/comoda-colonial-forja/Comoda Colonial Forja.webp"],
     ajuste: "contain",
     placeholderTipo: "marco",
@@ -375,12 +369,10 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Barniz natural satinado con perillas torneadas en madera",
     precio: null,
+    activo: true,
     destacado: "10 gavetas",
-    descripcion:
-      "Práctico gavetero artesanal de diez cajones distribuidos en tres niveles de distinto tamaño, con cubierta gruesa en madera maciza y perillas de madera torneada. Ideal para mantener todo organizado con estilo cálido y natural.",
-    imagenes: [
-      "img/gavetero-multicajon-natural/Gavetero Multicajon Natural.webp",
-    ],
+    descripcion: "Práctico gavetero artesanal de diez cajones distribuidos en tres niveles de distinto tamaño, con cubierta gruesa en madera maciza y perillas de madera torneada. Ideal para mantener todo organizado con estilo cálido y natural.",
+    imagenes: ["img/gavetero-multicajon-natural/Gavetero Multicajon Natural.webp"],
     encuadre: "center 50%",
     placeholderTipo: "marco",
   },
@@ -393,9 +385,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Nogal oscuro satinado",
     precio: null,
+    activo: true,
     destacado: "Pasacables integrado",
-    descripcion:
-      "Mueble de televisión de líneas rectas y limpias en madera maciza tono nogal, con nichos laterales altos, tres niveles centrales para consolas o decodificadores y salidas circulares traseras para organizar cables.",
+    descripcion: "Mueble de televisión de líneas rectas y limpias en madera maciza tono nogal, con nichos laterales altos, tres niveles centrales para consolas o decodificadores y salidas circulares traseras para organizar cables.",
     imagenes: [
       "img/mueble-de-tv-minimalista-nogal/Mueble de TV Minimalista Nogal 1.webp",
       "img/mueble-de-tv-minimalista-nogal/Mueble de TV Minimalista Nogal 2.webp",
@@ -412,9 +404,9 @@ const PRODUCTOS = [
     dimensiones: "6 puestos (fabricación a medida para 4, 6 u 8 puestos)",
     acabado: "Laca satinada tono miel cálido",
     precio: null,
+    activo: true,
     destacado: "Ahorro de espacio",
-    descripcion:
-      "Comedor modular inteligente en madera maciza cuyas seis sillas encajan al ras debajo de la mesa formando un volumen compacto. Incluye cuatro sillas esquineras en L y dos centrales, todas con respaldo tallado a mano en relieve.",
+    descripcion: "Comedor modular inteligente en madera maciza cuyas seis sillas encajan al ras debajo de la mesa formando un volumen compacto. Incluye cuatro sillas esquineras en L y dos centrales, todas con respaldo tallado a mano en relieve.",
     imagenes: [
       "img/comedor-modular-6-puestos-tallado/Comedor Modular 6 Puestos Tallado 1.webp",
       "img/comedor-modular-6-puestos-tallado/Comedor Modular 6 Puestos Tallado 2.webp",
@@ -434,9 +426,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Laca satinada cedro miel con manijas en bronce envejecido",
     precio: null,
+    activo: true,
     destacado: "Recibidor y sala",
-    descripcion:
-      "Mesa consola en madera maciza con tres cajones frontales equipados con tiradores clásicos en metal envejecido y amplio entrepaño inferior continuo. Pieza versátil para recibidores, pasillos o comedores.",
+    descripcion: "Mesa consola en madera maciza con tres cajones frontales equipados con tiradores clásicos en metal envejecido y amplio entrepaño inferior continuo. Pieza versátil para recibidores, pasillos o comedores.",
     imagenes: [
       "img/consola-clasica-3-cajones/Consola Clasica 3 Cajones 1.webp",
       "img/consola-clasica-3-cajones/Consola Clasica 3 Cajones 2.webp",
@@ -453,9 +445,9 @@ const PRODUCTOS = [
     dimensiones: "Fabricación a medida bajo pedido (consultar medidas por WhatsApp)",
     acabado: "Nogal oscuro envejecido satinado",
     precio: null,
+    activo: true,
     destacado: "Talla floral en relieve",
-    descripcion:
-      "Mesa de centro en madera maciza tono nogal con patas suavemente curvadas y panel central empotrado con talla floral calada a mano. Combina a la perfección con nuestros sillones de sala tallados.",
+    descripcion: "Mesa de centro en madera maciza tono nogal con patas suavemente curvadas y panel central empotrado con talla floral calada a mano. Combina a la perfección con nuestros sillones de sala tallados.",
     imagenes: [
       "img/mesa-de-centro-talla-floral/Mesa de Centro Talla Floral 1.webp",
       "img/mesa-de-centro-talla-floral/Mesa de Centro Talla Floral 2.webp",
@@ -472,9 +464,9 @@ const PRODUCTOS = [
     dimensiones: "Consultar medidas por WhatsApp",
     acabado: "Laca satinada tono nogal cálido",
     precio: null,
+    activo: true,
     destacado: "Descanso artesanal",
-    descripcion:
-      "Mecedora tradicional tallada y ensamblada a mano en madera maciza, con respaldar ergonómico de tres listones perfilados, descansabrazos anchos, asiento entablillado y patines curvos de balanceo suave.",
+    descripcion: "Mecedora tradicional tallada y ensamblada a mano en madera maciza, con respaldar ergonómico de tres listones perfilados, descansabrazos anchos, asiento entablillado y patines curvos de balanceo suave.",
     imagenes: [
       "img/mecedora-artesanal-nogal/Mecedora Artesanal Nogal 1.webp",
       "img/mecedora-artesanal-nogal/Mecedora Artesanal Nogal 2.webp",
@@ -491,9 +483,9 @@ const PRODUCTOS = [
     dimensiones: "Por unidad o en juego de 4, 6 u 8 sillas bajo pedido",
     acabado: "Nogal oscuro satinado",
     precio: null,
+    activo: true,
     destacado: "Espaldar tallado",
-    descripcion:
-      "Sillas de comedor en madera maciza con respaldo curvado y medallón floral tallado a mano, asiento anatómico en listones y patas delanteras de curva elegante con refuerzos inferiores para máxima durabilidad.",
+    descripcion: "Sillas de comedor en madera maciza con respaldo curvado y medallón floral tallado a mano, asiento anatómico en listones y patas delanteras de curva elegante con refuerzos inferiores para máxima durabilidad.",
     imagenes: [
       "img/sillas-de-comedor-talla-floral/Sillas de Comedor Talla Floral 1.webp",
       "img/sillas-de-comedor-talla-floral/Sillas de Comedor Talla Floral 2.webp",
@@ -510,9 +502,9 @@ const PRODUCTOS = [
     dimensiones: "Por unidad o en juego de sala completo bajo pedido",
     acabado: "Nogal oscuro envejecido satinado",
     precio: null,
+    activo: true,
     destacado: "Talla 100% manual",
-    descripcion:
-      "Amplio sillón de sala fabricado en madera maciza con brazos curvos envolventes, asiento en listones firmes, patas de diseño clásico y espalda adornada con talla floral artesanal en relieve.",
+    descripcion: "Amplio sillón de sala fabricado en madera maciza con brazos curvos envolventes, asiento en listones firmes, patas de diseño clásico y espalda adornada con talla floral artesanal en relieve.",
     imagenes: [
       "img/sillon-de-sala-talla-floral/Sillon de Sala Talla Floral 1.webp",
       "img/sillon-de-sala-talla-floral/Sillon de Sala Talla Floral 2.webp",

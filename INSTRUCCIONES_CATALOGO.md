@@ -99,3 +99,30 @@ Cada vez que el usuario pida **revisar `img/`**, **actualizar lo nuevo** o ejecu
     placeholderTipo: "puercoespin",
   },
 ```
+
+---
+
+## Sincronización Masiva desde Google Sheets
+
+Para actualizar precios, textos, especificaciones y disponibilidad de todas las piezas sin editar `productos.js` manualmente ni tocar fotografías:
+
+### 1. Exportar el inventario base (solo la primera vez o tras sumar piezas nuevas)
+```bash
+python exportar_sheets.py
+```
+Genera `inventario_base.csv` en la raíz (ignorado por Git) listo para importar en Google Sheets con tildes y `ñ` intactos.
+
+### 2. Editar en Google Sheets
+- No cambies los códigos de la columna **`referencia`** (ej. `FAM-ESC-01`), ya que vinculan cada fila con sus fotos, encuadre e `id` en `productos.js`.
+- **`precio`**: déjalo vacío o en `0` para mostrar *"Consultar precio"*; escribe un número (ej. `850000`) o texto con formato (ej. `$850.000 COP`) para mostrar el valor en la ficha.
+- **`estado`**: escribe `activo` para mostrar la pieza en la web, o `agotado` / `oculto` para ocultarla temporalmente del catálogo y buscador sin perder sus fotos ni su configuración.
+- **`madera`**, **`acabado`**, **`medidas`**, **`nombre`**, **`categoria`**, **`destacado`** y **`descripcion`**: edítalos libremente en la hoja (las especificaciones vacías conservan su valor actual).
+
+### 3. Sincronizar con `productos.js` y publicar
+```bash
+python sincronizar_sheets.py
+node --check productos.js
+node --check app.js
+```
+El script descarga automáticamente el CSV publicado de Google Sheets, actualiza `productos.js` conservando intactos `CONFIG_NEGOCIO`, `id`, `imagenes`, `encuadre`, `ajuste` y `placeholderTipo`, y valida la sintaxis de JavaScript. Luego haz `git add productos.js`, `git commit` y `git push origin main` para publicar en Netlify.
+
