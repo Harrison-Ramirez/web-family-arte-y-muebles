@@ -22,6 +22,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -138,29 +139,69 @@ def cargar_productos_js(ruta_js: Path) -> tuple[str, list[dict]]:
     return prefijo, productos
 
 
-def leer_csv_fuente(origen: str) -> list[dict[str, str]]:
-    """Descarga el CSV desde URL (UTF-8) o lee un archivo local y normaliza encabezados."""
-    if origen.lower().startswith(("http://", "https://")):
-        peticion = urllib.request.Request(
-            origen,
-            headers={
-                "User-Agent": "FAMILY-Arte-y-Muebles-Sync/1.0",
-                "Accept": "text/csv,text/plain;q=0.9,*/*;q=0.8",
-            },
-        )
+def descargar_csv_remoto(url: str, intentos: int = 2, espera_segundos: float = 2.0) -> str:
+    """Descarga el CSV en UTF-8 con reintento ante fallos temporales de red y errores claros."""
+    peticion = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "FAMILY-Arte-y-Muebles-Sync/1.0",
+            "Accept": "text/csv,text/plain;q=0.9,*/*;q=0.8",
+            "Cache-Control": "no-cache",
+        },
+    )
+
+    ultimo_error: Exception | None = None
+    for intento in range(1, intentos + 1):
         try:
             with urllib.request.urlopen(peticion, timeout=30) as respuesta:
                 raw_bytes = respuesta.read()
+            break
         except urllib.error.HTTPError as exc:
+            ultimo_error = exc
+            es_temporal = exc.code >= 500 or exc.code == 429
+            if es_temporal and intento < intentos:
+                time.sleep(espera_segundos)
+                continue
             raise RuntimeError(
-                f"Error HTTP {exc.code} al descargar el CSV de Google Sheets: {exc.reason}"
+                f"Error HTTP {exc.code} al descargar el CSV de Google Sheets ({exc.reason}). "
+                "Verifica que la hoja siga publicada en la web como CSV."
             ) from exc
-        except urllib.error.URLError as exc:
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            ultimo_error = exc
+            if intento < intentos:
+                time.sleep(espera_segundos)
+                continue
+            detalle = getattr(exc, "reason", str(exc))
             raise RuntimeError(
-                f"No se pudo conectar a Google Sheets ({exc.reason}). "
-                "Verifica tu conexión a internet o la URL publicada."
+                f"Fallo temporal de red al descargar el CSV de Google Sheets ({detalle}). "
+                "Verifica la conexión a internet o reintenta el despliegue en unos instantes."
             ) from exc
+    else:
+        raise RuntimeError(
+            f"No se pudo descargar el CSV de Google Sheets tras {intentos} intentos: {ultimo_error}"
+        )
+
+    try:
         texto_csv = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError(
+            "La respuesta descargada desde Google Sheets no tiene codificación UTF-8 válida."
+        ) from exc
+
+    muestra = texto_csv.lstrip()[:64].lower()
+    if muestra.startswith(("<!doctype html", "<html")):
+        raise RuntimeError(
+            "Google Sheets devolvió una página HTML en lugar de un archivo CSV. "
+            "Verifica que el enlace publicado siga activo y público."
+        )
+
+    return texto_csv
+
+
+def leer_csv_fuente(origen: str) -> list[dict[str, str]]:
+    """Descarga el CSV desde URL (UTF-8) o lee un archivo local y normaliza encabezados."""
+    if origen.lower().startswith(("http://", "https://")):
+        texto_csv = descargar_csv_remoto(origen)
     else:
         ruta_local = Path(origen)
         if not ruta_local.is_file():
@@ -413,7 +454,18 @@ def validar_sintaxis_js(codigo: str) -> None:
         raise RuntimeError(f"El archivo productos.js generado tiene error de sintaxis: {detalle}") from exc
 
 
+def configurar_consola_utf8() -> None:
+    """Garantiza salida UTF-8 en consolas Windows y entornos CI Linux."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def main() -> int:
+    configurar_consola_utf8()
     parser = argparse.ArgumentParser(
         description="Sincroniza productos.js desde el CSV publicado de Google Sheets."
     )
@@ -437,7 +489,8 @@ def main() -> int:
         nuevo_codigo = serializar_productos_js(prefijo, productos_actualizados)
 
         validar_sintaxis_js(nuevo_codigo)
-        PRODUCTOS_JS.write_text(nuevo_codigo, encoding="utf-8", newline="\n")
+        with PRODUCTOS_JS.open("w", encoding="utf-8", newline="\n") as archivo_js:
+            archivo_js.write(nuevo_codigo)
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
