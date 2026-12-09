@@ -1,17 +1,18 @@
 """
-Optimizador de imágenes de productos para FAMILY arte y muebles.
+Optimizador recursivo de imágenes de productos para FAMILY arte y muebles.
 
-Recorre todas las subcarpetas de productos dentro de `img/`, convierte
+Recorre de forma recursiva todas las subcarpetas dentro de `img/` (incluyendo
+subcarpetas de variantes como `img/<producto>/<color>/`), omitiendo siempre
+`img/brand/` y los archivos ubicados directamente en `img/`. Convierte
 cualquier archivo .jpg, .jpeg o .png a formato .webp (máximo 1200px de ancho,
 calidad 82, corrigiendo orientación EXIF) y elimina los originales pesados.
-
-No modifica logos ni archivos ubicados directamente en la raíz o en `img/`.
 """
 
 from pathlib import Path
 from PIL import Image, ImageOps
 
 IMG_DIR = Path(__file__).resolve().parent / "img"
+CARPETAS_OMITIDAS = {"brand"}
 EXTENSIONES_ORIGEN = {".jpg", ".jpeg", ".png"}
 MAX_ANCHO = 1200
 CALIDAD_WEBP = 82
@@ -55,40 +56,60 @@ def formatear_bytes(num_bytes: int) -> str:
     return f"{num_bytes / (1024 * 1024):.2f} MB"
 
 
+def debe_procesar_archivo(ruta: Path) -> bool:
+    """Valida si un archivo dentro de `img/` debe optimizarse."""
+    if not ruta.is_file() or ruta.suffix.lower() not in EXTENSIONES_ORIGEN:
+        return False
+
+    rel = ruta.relative_to(IMG_DIR)
+    # Solo archivos dentro de al menos una subcarpeta de producto (no directos en img/)
+    if len(rel.parts) < 2:
+        return False
+
+    # Omite siempre img/brand/ y cualquier subcarpeta dentro de ella
+    if rel.parts[0].lower() in CARPETAS_OMITIDAS:
+        return False
+
+    return True
+
+
 def main() -> None:
     if not IMG_DIR.is_dir():
         print(f"No se encontró la carpeta de imágenes: {IMG_DIR}")
         return
 
-    subcarpetas = sorted(p for p in IMG_DIR.iterdir() if p.is_dir())
+    subcarpetas = sorted(
+        p
+        for p in IMG_DIR.iterdir()
+        if p.is_dir() and p.name.lower() not in CARPETAS_OMITIDAS
+    )
     if not subcarpetas:
         print("No se encontraron subcarpetas de productos dentro de img/.")
         return
+
+    archivos = sorted(
+        f for f in IMG_DIR.rglob("*") if debe_procesar_archivo(f)
+    )
 
     convertidas = 0
     total_antes = 0
     total_despues = 0
 
-    for carpeta in subcarpetas:
-        archivos = sorted(
-            f for f in carpeta.rglob("*")
-            if f.is_file() and f.suffix.lower() in EXTENSIONES_ORIGEN
-        )
-        for archivo in archivos:
-            try:
-                ok, antes, despues = optimizar_imagen(archivo)
-                if ok:
-                    convertidas += 1
-                    total_antes += antes
-                    total_despues += despues
-                    ahorro = (1 - (despues / antes)) * 100 if antes > 0 else 0
-                    rel = archivo.relative_to(IMG_DIR)
-                    print(
-                        f"[OK] {rel} -> {rel.with_suffix('.webp')} "
-                        f"({formatear_bytes(antes)} -> {formatear_bytes(despues)}, -{ahorro:.1f}%)"
-                    )
-            except Exception as exc:
-                print(f"[ERROR] No se pudo optimizar {archivo}: {exc}")
+    for archivo in archivos:
+        try:
+            ok, antes, despues = optimizar_imagen(archivo)
+            if ok:
+                convertidas += 1
+                total_antes += antes
+                total_despues += despues
+                ahorro = (1 - (despues / antes)) * 100 if antes > 0 else 0
+                rel = archivo.relative_to(IMG_DIR)
+                print(
+                    f"[OK] {rel} -> {rel.with_suffix('.webp')} "
+                    f"({formatear_bytes(antes)} -> {formatear_bytes(despues)}, -{ahorro:.1f}%)"
+                )
+        except Exception as exc:
+            print(f"[ERROR] No se pudo optimizar {archivo}: {exc}")
 
     print("-" * 60)
     if convertidas == 0:

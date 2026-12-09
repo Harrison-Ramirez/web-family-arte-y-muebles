@@ -39,6 +39,7 @@ const REDES_SOCIALES = {
 
   let categoriaActiva = "Todos";
   let terminoBusqueda = "";
+  const varianteSeleccionadaPorProducto = new Map();
 
   // ---------------------------------------------------------------------------
   // 1. REDES SOCIALES OFICIALES
@@ -92,11 +93,66 @@ const REDES_SOCIALES = {
   }
 
   /**
-   * Devuelve el listado normalizado de rutas de imágenes de un producto.
-   * Prioriza el nuevo formato `imagenes: [...]` y mantiene compatibilidad
-   * retroactiva si algún producto antiguo define `imagen: "..."`.
+   * Devuelve el listado normalizado de variantes de color/acabado de un producto.
+   * Cada variante conserva `nombre`, `hex` e `imagenes` válidas.
    */
-  function getImagenesProducto(producto) {
+  function getVariantesProducto(producto) {
+    if (!producto || !Array.isArray(producto.variantes)) {
+      return [];
+    }
+
+    return producto.variantes
+      .map((variante) => {
+        if (!variante || typeof variante !== "object") return null;
+        const nombre = typeof variante.nombre === "string" ? variante.nombre.trim() : "";
+        const hexCrudo = typeof variante.hex === "string" ? variante.hex.trim() : "";
+        const hex = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(hexCrudo)
+          ? hexCrudo
+          : "#8C6239";
+        const imagenes = Array.isArray(variante.imagenes)
+          ? variante.imagenes
+              .filter((ruta) => typeof ruta === "string" && ruta.trim() !== "")
+              .map((ruta) => ruta.trim())
+          : [];
+        if (!nombre || imagenes.length === 0) return null;
+        return { nombre, hex, imagenes };
+      })
+      .filter(Boolean);
+  }
+
+  function getIndiceVarianteSeleccionada(producto) {
+    const variantes = getVariantesProducto(producto);
+    if (variantes.length === 0) return 0;
+    const key = String(producto.id);
+    const guardado = varianteSeleccionadaPorProducto.get(key);
+    if (Number.isInteger(guardado) && guardado >= 0 && guardado < variantes.length) {
+      return guardado;
+    }
+    return 0;
+  }
+
+  function getVarianteActiva(producto, indiceVariante = null) {
+    const variantes = getVariantesProducto(producto);
+    if (variantes.length === 0) return null;
+    const idx =
+      Number.isInteger(indiceVariante) && indiceVariante >= 0 && indiceVariante < variantes.length
+        ? indiceVariante
+        : getIndiceVarianteSeleccionada(producto);
+    return variantes[idx] || variantes[0];
+  }
+
+  /**
+   * Devuelve el listado normalizado de rutas de imágenes de un producto.
+   * Si el producto cuenta con variantes válidas, devuelve las fotos de la
+   * variante activa; de lo contrario prioriza `imagenes: [...]` y mantiene
+   * compatibilidad retroactiva con `imagen: "..."`.
+   */
+  function getImagenesProducto(producto, indiceVariante = null) {
+    const varianteActiva = getVarianteActiva(producto, indiceVariante);
+    if (varianteActiva && varianteActiva.imagenes.length > 0) {
+      return varianteActiva.imagenes;
+    }
+
     if (producto && Array.isArray(producto.imagenes)) {
       const validas = producto.imagenes
         .filter((ruta) => typeof ruta === "string" && ruta.trim() !== "")
@@ -120,34 +176,57 @@ const REDES_SOCIALES = {
   /**
    * Determina si un producto tiene precio definido o debe mostrarse como
    * "Consultar precio" (cuando `precio` es null, 0, vacío o <= 0).
+   * Si el producto tiene variantes, incluye el acabado seleccionado en el mensaje de WhatsApp.
    */
-  function getInfoPrecio(producto) {
+  function getInfoPrecio(producto, varianteActiva = null) {
     const valor = producto ? producto.precio : null;
+    const variantes = getVariantesProducto(producto);
+    const variante =
+      varianteActiva && typeof varianteActiva.nombre === "string" && varianteActiva.nombre.trim() !== ""
+        ? varianteActiva
+        : variantes.length > 0
+          ? getVarianteActiva(producto)
+          : null;
+    const textoAcabado = variante ? `Acabado: ${variante.nombre}` : "";
 
     if (typeof valor === "number") {
       if (Number.isFinite(valor) && valor > 0) {
         const formateado =
           "$" + new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 }).format(valor) + " COP";
+        const detalle = [
+          `Ref: ${producto.referencia}`,
+          textoAcabado,
+          `precio: ${formateado}`,
+        ]
+          .filter(Boolean)
+          .join(", ");
         return {
           tienePrecio: true,
           textoPrecio: formateado,
           textoBotonWa: "Consultar por WhatsApp",
           mensajeWa:
             `Hola FAMILY arte y muebles, estoy interesado(a) en la pieza "${producto.nombre}" ` +
-            `(Ref: ${producto.referencia}, precio: ${formateado}). ¿Me podrían confirmar disponibilidad y envío?`,
+            `(${detalle}). ¿Me podrían confirmar disponibilidad y envío?`,
         };
       }
     } else if (typeof valor === "string") {
       const limpio = valor.trim();
       const numeroPlano = Number(limpio.replace(/[.,$\s]/g, ""));
       if (limpio !== "" && limpio !== "0" && !(limpio.match(/^[\d.,$\s]+$/) && numeroPlano <= 0)) {
+        const detalle = [
+          `Ref: ${producto.referencia}`,
+          textoAcabado,
+          `precio: ${limpio}`,
+        ]
+          .filter(Boolean)
+          .join(", ");
         return {
           tienePrecio: true,
           textoPrecio: limpio,
           textoBotonWa: "Consultar por WhatsApp",
           mensajeWa:
             `Hola FAMILY arte y muebles, estoy interesado(a) en la pieza "${producto.nombre}" ` +
-            `(Ref: ${producto.referencia}, precio: ${limpio}). ¿Me podrían confirmar disponibilidad y envío?`,
+            `(${detalle}). ¿Me podrían confirmar disponibilidad y envío?`,
         };
       }
     }
@@ -156,7 +235,9 @@ const REDES_SOCIALES = {
       tienePrecio: false,
       textoPrecio: "Consultar precio",
       textoBotonWa: "Cotizar por WhatsApp",
-      mensajeWa: `Hola, me interesa cotizar: ${producto.nombre}`,
+      mensajeWa: textoAcabado
+        ? `Hola, me interesa cotizar: ${producto.nombre} (${textoAcabado})`
+        : `Hola, me interesa cotizar: ${producto.nombre}`,
     };
   }
 
@@ -286,14 +367,15 @@ const REDES_SOCIALES = {
    * ha sido copiada a `img/`, el manejador `onerror` elimina el <img> sin mostrar
    * íconos rotos ni alterar el diseño.
    */
-  function renderMediaContent(producto, modo, indiceImagen = 0) {
+  function renderMediaContent(producto, modo, indiceImagen = 0, indiceVariante = null) {
     const placeholderHtml = `
       <div class="product-card__placeholder">
         ${getPlaceholderSvg(producto.placeholderTipo, producto.referencia)}
       </div>
     `;
 
-    const imagenes = getImagenesProducto(producto);
+    const varianteActiva = getVarianteActiva(producto, indiceVariante);
+    const imagenes = getImagenesProducto(producto, indiceVariante);
     const rutaImagen = imagenes[indiceImagen] || imagenes[0] || "";
 
     if (!rutaImagen) {
@@ -312,10 +394,14 @@ const REDES_SOCIALES = {
           ? producto.encuadre.trim()
           : "center center";
 
+    const nombreConVariante = varianteActiva
+      ? `${producto.nombre} (${varianteActiva.nombre})`
+      : producto.nombre;
+
     const altTexto =
       imagenes.length > 1
-        ? `${producto.nombre} — Foto ${indiceImagen + 1} de ${imagenes.length}`
-        : producto.nombre;
+        ? `${nombreConVariante} — Foto ${indiceImagen + 1} de ${imagenes.length}`
+        : nombreConVariante;
 
     return `
       <div class="product-card__media-slot">
@@ -368,6 +454,9 @@ const REDES_SOCIALES = {
 
   function coincideBusqueda(producto, tokens) {
     if (!tokens.length) return true;
+    const nombresVariantes = getVariantesProducto(producto)
+      .map((variante) => variante.nombre)
+      .join(" ");
     const textoBuscable = normalizarTexto(
       [
         producto.nombre,
@@ -377,6 +466,7 @@ const REDES_SOCIALES = {
         producto.madera,
         producto.acabado,
         producto.destacado,
+        nombresVariantes,
       ].join(" ")
     );
     return tokens.every((token) => textoBuscable.includes(token));
@@ -461,24 +551,53 @@ const REDES_SOCIALES = {
 
     grid.innerHTML = filtrados
       .map((producto) => {
-        const imagenes = getImagenesProducto(producto);
-        const infoPrecio = getInfoPrecio(producto);
+        const variantes = getVariantesProducto(producto);
+        const tieneSelectorVariantes = variantes.length >= 2;
+        const indiceVariante = getIndiceVarianteSeleccionada(producto);
+        const varianteActiva = getVarianteActiva(producto, indiceVariante);
+        const imagenes = getImagenesProducto(producto, indiceVariante);
+        const infoPrecio = getInfoPrecio(producto, varianteActiva);
 
         const precioHtml = infoPrecio.tienePrecio
           ? `<span class="product-card__price">${escapeHtml(infoPrecio.textoPrecio)}</span>`
           : `<span class="product-card__price product-card__price--consult">${escapeHtml(infoPrecio.textoPrecio)}</span>`;
 
-        const photoCountHtml =
-          imagenes.length > 1
-            ? `<span class="product-card__photo-count" aria-label="1 de ${imagenes.length} fotos">1/${imagenes.length}</span>`
-            : "";
+        const photoCountHtml = `<span class="product-card__photo-count" data-card-photo-count aria-label="1 de ${imagenes.length} fotos"${imagenes.length > 1 ? "" : " hidden"}>1/${imagenes.length}</span>`;
+
+        const variantesHtml = tieneSelectorVariantes
+          ? `
+            <div class="variant-picker variant-picker--card" role="group" aria-label="Acabados disponibles para ${escapeHtml(producto.nombre)}">
+              <div class="variant-picker__swatches">
+                ${variantes
+                  .map(
+                    (variante, idx) => `
+                      <button
+                        type="button"
+                        class="variant-swatch${idx === indiceVariante ? " is-active" : ""}"
+                        data-card-variant="${idx}"
+                        data-product-id="${producto.id}"
+                        style="--swatch-color: ${escapeHtml(variante.hex)};"
+                        aria-label="Seleccionar acabado ${escapeHtml(variante.nombre)}"
+                        aria-pressed="${idx === indiceVariante ? "true" : "false"}"
+                        title="${escapeHtml(variante.nombre)}"
+                      ></button>
+                    `
+                  )
+                  .join("")}
+              </div>
+              <span class="variant-picker__label" data-card-variant-label>${escapeHtml(varianteActiva.nombre)}</span>
+            </div>
+          `
+          : "";
 
         const waUrl = buildWhatsAppUrl(infoPrecio.mensajeWa);
 
         return `
           <article class="product-card" data-product-id="${producto.id}">
             <div class="product-card__media" data-open-modal="${producto.id}" role="button" tabindex="0" aria-label="Ver detalles de ${escapeHtml(producto.nombre)}">
-              ${renderMediaContent(producto, "card", 0)}
+              <div class="product-card__media-frame" data-card-media-frame>
+                ${renderMediaContent(producto, "card", 0, indiceVariante)}
+              </div>
               <div class="product-card__badges">
                 ${producto.destacado ? `<span class="badge">${escapeHtml(producto.destacado)}</span>` : "<span></span>"}
                 <span class="badge badge--ref">Ref. ${escapeHtml(producto.referencia)}</span>
@@ -490,6 +609,7 @@ const REDES_SOCIALES = {
             <div class="product-card__body">
               <span class="product-card__category">${escapeHtml(producto.categoria)}</span>
               <h3 class="product-card__title">${escapeHtml(producto.nombre)}</h3>
+              ${variantesHtml}
               <p class="product-card__desc">${escapeHtml(producto.descripcion)}</p>
 
               <div class="product-card__meta">
@@ -505,6 +625,7 @@ const REDES_SOCIALES = {
                 <a
                   href="${waUrl}"
                   class="btn btn--primary product-card__cta"
+                  data-card-wa
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -524,6 +645,77 @@ const REDES_SOCIALES = {
         `;
       })
       .join("");
+  }
+
+  function actualizarVarianteEnTarjeta(productId, nuevoIndice) {
+    const producto = getProductosActivos().find(
+      (item) => String(item.id) === String(productId)
+    );
+    if (!producto) return;
+
+    const variantes = getVariantesProducto(producto);
+    if (variantes.length < 2) return;
+
+    const indiceSeguro = Math.max(0, Math.min(nuevoIndice, variantes.length - 1));
+    varianteSeleccionadaPorProducto.set(String(producto.id), indiceSeguro);
+
+    const card = document.querySelector(`.product-card[data-product-id="${producto.id}"]`);
+    if (!card) return;
+
+    const varianteActiva = variantes[indiceSeguro];
+    const imagenes = varianteActiva.imagenes;
+
+    const mediaFrame = card.querySelector("[data-card-media-frame]");
+    if (mediaFrame) {
+      mediaFrame.innerHTML = renderMediaContent(producto, "card", 0, indiceSeguro);
+    }
+
+    const photoCountEl = card.querySelector("[data-card-photo-count]");
+    if (photoCountEl) {
+      if (imagenes.length > 1) {
+        photoCountEl.hidden = false;
+        photoCountEl.textContent = `1/${imagenes.length}`;
+        photoCountEl.setAttribute("aria-label", `1 de ${imagenes.length} fotos`);
+      } else {
+        photoCountEl.hidden = true;
+      }
+    }
+
+    const labelEl = card.querySelector("[data-card-variant-label]");
+    if (labelEl) {
+      labelEl.textContent = varianteActiva.nombre;
+    }
+
+    card.querySelectorAll("[data-card-variant]").forEach((btn) => {
+      const activa = Number(btn.getAttribute("data-card-variant")) === indiceSeguro;
+      btn.classList.toggle("is-active", activa);
+      btn.setAttribute("aria-pressed", activa ? "true" : "false");
+    });
+
+    const waBtn = card.querySelector("[data-card-wa]");
+    if (waBtn) {
+      const infoPrecio = getInfoPrecio(producto, varianteActiva);
+      waBtn.setAttribute("href", buildWhatsAppUrl(infoPrecio.mensajeWa));
+    }
+  }
+
+  function initSelectorVariantesTarjetas() {
+    const grid = document.getElementById("catalog-grid");
+    if (!grid) return;
+
+    grid.addEventListener("click", (event) => {
+      const swatchBtn = event.target.closest("[data-card-variant]");
+      if (!swatchBtn) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const productId = swatchBtn.getAttribute("data-product-id");
+      const nuevoIndice = Number(swatchBtn.getAttribute("data-card-variant"));
+      if (productId && Number.isInteger(nuevoIndice)) {
+        actualizarVarianteEnTarjeta(productId, nuevoIndice);
+      }
+    });
   }
 
   function initFiltros() {
@@ -624,12 +816,81 @@ const REDES_SOCIALES = {
 
     let galeriaEstado = {
       producto: null,
+      variantes: [],
+      indiceVariante: 0,
       imagenes: [],
       indice: 0,
     };
 
+    function renderGaleriaModalHtml(producto, imagenes, indiceVariante) {
+      const tieneMultiples = imagenes.length > 1;
+      const varianteActiva = getVarianteActiva(producto, indiceVariante);
+      const etiquetaAlt = varianteActiva
+        ? `${producto.nombre} (${varianteActiva.nombre})`
+        : producto.nombre;
+
+      const controlesHtml = tieneMultiples
+        ? `
+          <button
+            type="button"
+            class="modal__nav modal__nav--prev"
+            data-gallery-prev
+            aria-label="Foto anterior"
+          >
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+          <button
+            type="button"
+            class="modal__nav modal__nav--next"
+            data-gallery-next
+            aria-label="Foto siguiente"
+          >
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+          <span class="modal__counter" id="modal-gallery-counter" aria-live="polite">1/${imagenes.length}</span>
+        `
+        : "";
+
+      const miniaturasHtml = tieneMultiples
+        ? `
+          <div class="modal__thumbs" role="list" aria-label="Miniaturas de ${escapeHtml(etiquetaAlt)}">
+            ${imagenes
+              .map(
+                (ruta, idx) => `
+                  <button
+                    type="button"
+                    class="modal__thumb${idx === 0 ? " is-active" : ""}"
+                    data-gallery-index="${idx}"
+                    aria-label="Ver foto ${idx + 1} de ${imagenes.length}"
+                    aria-current="${idx === 0 ? "true" : "false"}"
+                  >
+                    <img
+                      src="${escapeHtml(ruta)}"
+                      alt="${escapeHtml(etiquetaAlt)} — Miniatura ${idx + 1}"
+                      loading="lazy"
+                      onerror="this.parentElement.style.display='none'"
+                    />
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="modal__stage">
+          <div class="modal__media" id="modal-stage-media">
+            ${renderMediaContent(producto, "modal", 0, indiceVariante)}
+          </div>
+          ${controlesHtml}
+        </div>
+        ${miniaturasHtml}
+      `;
+    }
+
     function actualizarImagenModal(nuevoIndice) {
-      const { producto, imagenes } = galeriaEstado;
+      const { producto, imagenes, indiceVariante } = galeriaEstado;
       if (!producto || imagenes.length === 0) return;
 
       const total = imagenes.length;
@@ -638,7 +899,7 @@ const REDES_SOCIALES = {
 
       const stageMedia = modalBody.querySelector("#modal-stage-media");
       if (stageMedia) {
-        stageMedia.innerHTML = renderMediaContent(producto, "modal", indiceSeguro);
+        stageMedia.innerHTML = renderMediaContent(producto, "modal", indiceSeguro, indiceVariante);
       }
 
       const counterEl = modalBody.querySelector("#modal-gallery-counter");
@@ -653,6 +914,57 @@ const REDES_SOCIALES = {
         if (activa) {
           thumbBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
         }
+      });
+    }
+
+    function actualizarVarianteModal(nuevoIndice) {
+      const { producto, variantes } = galeriaEstado;
+      if (!producto || variantes.length < 2) return;
+
+      const indiceSeguro = Math.max(0, Math.min(nuevoIndice, variantes.length - 1));
+      const varianteActiva = variantes[indiceSeguro];
+      const nuevasImagenes = varianteActiva.imagenes;
+
+      galeriaEstado.indiceVariante = indiceSeguro;
+      galeriaEstado.imagenes = nuevasImagenes;
+      galeriaEstado.indice = 0;
+
+      // Sincroniza también la selección en la tarjeta del catálogo
+      actualizarVarianteEnTarjeta(producto.id, indiceSeguro);
+
+      const galleryEl = modalBody.querySelector("#modal-gallery");
+      if (galleryEl) {
+        galleryEl.classList.toggle("modal__gallery--multi", nuevasImagenes.length > 1);
+        galleryEl.innerHTML = renderGaleriaModalHtml(producto, nuevasImagenes, indiceSeguro);
+        bindModalGalleryEvents();
+      }
+
+      const variantNameEl = modalBody.querySelector("#modal-variant-name");
+      if (variantNameEl) {
+        variantNameEl.textContent = varianteActiva.nombre;
+      }
+
+      modalBody.querySelectorAll("[data-modal-variant]").forEach((btn) => {
+        const activa = Number(btn.getAttribute("data-modal-variant")) === indiceSeguro;
+        btn.classList.toggle("is-active", activa);
+        btn.setAttribute("aria-pressed", activa ? "true" : "false");
+      });
+
+      const waBtn = modalBody.querySelector("#modal-wa-cta");
+      if (waBtn) {
+        const infoPrecio = getInfoPrecio(producto, varianteActiva);
+        waBtn.setAttribute("href", buildWhatsAppUrl(infoPrecio.mensajeWa));
+      }
+    }
+
+    function bindModalVariantEvents() {
+      modalBody.querySelectorAll("[data-modal-variant]").forEach((swatchBtn) => {
+        swatchBtn.addEventListener("click", () => {
+          const idx = Number(swatchBtn.getAttribute("data-modal-variant"));
+          if (Number.isInteger(idx)) {
+            actualizarVarianteModal(idx);
+          }
+        });
       });
     }
 
@@ -728,84 +1040,63 @@ const REDES_SOCIALES = {
       );
       if (!producto) return;
 
-      const imagenes = getImagenesProducto(producto);
+      const variantes = getVariantesProducto(producto);
+      const tieneSelectorVariantes = variantes.length >= 2;
+      const indiceVariante = getIndiceVarianteSeleccionada(producto);
+      const varianteActiva = getVarianteActiva(producto, indiceVariante);
+      const imagenes = getImagenesProducto(producto, indiceVariante);
       const tieneMultiples = imagenes.length > 1;
       galeriaEstado = {
         producto,
+        variantes,
+        indiceVariante,
         imagenes,
         indice: 0,
       };
 
-      const infoPrecio = getInfoPrecio(producto);
+      const infoPrecio = getInfoPrecio(producto, varianteActiva);
       const precioHtml = infoPrecio.tienePrecio
         ? `<p class="product-card__price">${escapeHtml(infoPrecio.textoPrecio)}</p>`
         : `<p class="product-card__price product-card__price--consult">${escapeHtml(infoPrecio.textoPrecio)}</p>`;
 
       const waUrl = buildWhatsAppUrl(infoPrecio.mensajeWa);
 
-      const controlesHtml = tieneMultiples
+      const variantesModalHtml = tieneSelectorVariantes
         ? `
-          <button
-            type="button"
-            class="modal__nav modal__nav--prev"
-            data-gallery-prev
-            aria-label="Foto anterior"
-          >
-            <span aria-hidden="true">&#8249;</span>
-          </button>
-          <button
-            type="button"
-            class="modal__nav modal__nav--next"
-            data-gallery-next
-            aria-label="Foto siguiente"
-          >
-            <span aria-hidden="true">&#8250;</span>
-          </button>
-          <span class="modal__counter" id="modal-gallery-counter" aria-live="polite">1/${imagenes.length}</span>
-        `
-        : "";
-
-      const miniaturasHtml = tieneMultiples
-        ? `
-          <div class="modal__thumbs" role="list" aria-label="Miniaturas de ${escapeHtml(producto.nombre)}">
-            ${imagenes
-              .map(
-                (ruta, idx) => `
-                  <button
-                    type="button"
-                    class="modal__thumb${idx === 0 ? " is-active" : ""}"
-                    data-gallery-index="${idx}"
-                    aria-label="Ver foto ${idx + 1} de ${imagenes.length}"
-                    aria-current="${idx === 0 ? "true" : "false"}"
-                  >
-                    <img
-                      src="${escapeHtml(ruta)}"
-                      alt="${escapeHtml(producto.nombre)} — Miniatura ${idx + 1}"
-                      loading="lazy"
-                      onerror="this.parentElement.style.display='none'"
-                    />
-                  </button>
-                `
-              )
-              .join("")}
+          <div class="variant-picker variant-picker--modal" role="group" aria-label="Seleccionar acabado de ${escapeHtml(producto.nombre)}">
+            <p class="variant-picker__heading">
+              Acabado: <strong id="modal-variant-name">${escapeHtml(varianteActiva.nombre)}</strong>
+            </p>
+            <div class="variant-picker__swatches">
+              ${variantes
+                .map(
+                  (variante, idx) => `
+                    <button
+                      type="button"
+                      class="variant-swatch variant-swatch--modal${idx === indiceVariante ? " is-active" : ""}"
+                      data-modal-variant="${idx}"
+                      style="--swatch-color: ${escapeHtml(variante.hex)};"
+                      aria-label="Seleccionar acabado ${escapeHtml(variante.nombre)}"
+                      aria-pressed="${idx === indiceVariante ? "true" : "false"}"
+                      title="${escapeHtml(variante.nombre)}"
+                    ></button>
+                  `
+                )
+                .join("")}
+            </div>
           </div>
         `
         : "";
 
       modalBody.innerHTML = `
-        <div class="modal__gallery${tieneMultiples ? " modal__gallery--multi" : ""}">
-          <div class="modal__stage">
-            <div class="modal__media" id="modal-stage-media">
-              ${renderMediaContent(producto, "modal", 0)}
-            </div>
-            ${controlesHtml}
-          </div>
-          ${miniaturasHtml}
+        <div class="modal__gallery${tieneMultiples ? " modal__gallery--multi" : ""}" id="modal-gallery">
+          ${renderGaleriaModalHtml(producto, imagenes, indiceVariante)}
         </div>
         <div class="modal__content">
           <span class="product-card__category">${escapeHtml(producto.categoria)} · Ref. ${escapeHtml(producto.referencia)}</span>
           <h2 id="modal-title">${escapeHtml(producto.nombre)}</h2>
           <p class="product-card__desc">${escapeHtml(producto.descripcion)}</p>
+          ${variantesModalHtml}
           <dl class="modal__specs">
             <div>
               <dt>Madera</dt>
@@ -829,6 +1120,7 @@ const REDES_SOCIALES = {
           </div>
           <a
             href="${waUrl}"
+            id="modal-wa-cta"
             class="btn btn--primary"
             target="_blank"
             rel="noopener noreferrer"
@@ -843,6 +1135,7 @@ const REDES_SOCIALES = {
       `;
 
       bindModalGalleryEvents();
+      bindModalVariantEvents();
 
       modal.hidden = false;
       modal.setAttribute("aria-hidden", "false");
@@ -853,7 +1146,7 @@ const REDES_SOCIALES = {
       modal.hidden = true;
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
-      galeriaEstado = { producto: null, imagenes: [], indice: 0 };
+      galeriaEstado = { producto: null, variantes: [], indiceVariante: 0, imagenes: [], indice: 0 };
     }
 
     grid.addEventListener("click", (event) => {
@@ -933,6 +1226,7 @@ const REDES_SOCIALES = {
     initWhatsAppGeneralLinks();
     initFiltros();
     initBuscador();
+    initSelectorVariantesTarjetas();
     renderCatalogo();
     initModal();
     initMobileNav();

@@ -5,8 +5,8 @@ Sincronizador de inventario desde Google Sheets hacia `productos.js`
 Descarga la hoja publicada en formato CSV (UTF-8) desde Google Sheets usando
 únicamente la librería estándar de Python (`urllib` + `csv`), actualiza precios,
 especificaciones, textos y disponibilidad (`activo: true/false`) por `referencia`,
-y conserva intactos `CONFIG_NEGOCIO`, `id`, `imagenes`, `encuadre`, `ajuste`
-y `placeholderTipo`.
+y conserva intactos `CONFIG_NEGOCIO`, `id`, `imagenes`, `variantes`, `encuadre`,
+`ajuste` y `placeholderTipo`.
 
 Uso:
     python sincronizar_sheets.py
@@ -63,6 +63,7 @@ ORDEN_CLAVES_PRODUCTO = [
     "descripcion",
     "imagenes",
     "imagen",
+    "variantes",
     "encuadre",
     "ajuste",
     "placeholderTipo",
@@ -362,7 +363,7 @@ def sincronizar_productos(
         if existe_precio:
             producto["precio"] = parsear_precio(val_precio)
 
-        # Disponibilidad (conserva fotos, id, encuadre y ajuste intactos)
+        # Disponibilidad (conserva fotos, variantes, id, encuadre y ajuste intactos)
         existe_estado, val_estado = obtener_celda(fila, "estado")
         if existe_estado:
             producto["activo"] = parsear_estado_activo(val_estado)
@@ -414,6 +415,19 @@ def formatear_valor_js(valor: object, indent: int = 4) -> str:
             f"{esp}{formatear_valor_js(item, indent + 2)}" for item in valor
         )
         return f"[\n{elementos},\n{cierre}]"
+    if isinstance(valor, dict):
+        if not valor:
+            return "{}"
+        orden_preferido = ["nombre", "hex", "imagenes"]
+        claves_ord = [k for k in orden_preferido if k in valor]
+        claves_rest = [k for k in valor.keys() if k not in orden_preferido]
+        esp = " " * (indent + 2)
+        cierre = " " * indent
+        lineas = [
+            f"{esp}{formatear_clave_js(k)}: {formatear_valor_js(valor[k], indent + 2)},"
+            for k in claves_ord + claves_rest
+        ]
+        return "{\n" + "\n".join(lineas) + f"\n{cierre}}}"
     return json.dumps(valor, ensure_ascii=False)
 
 
